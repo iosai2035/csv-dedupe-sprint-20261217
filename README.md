@@ -4,7 +4,9 @@
 [![rank](https://make.fun/badge/u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96/iosai2035/csv-dedupe-sprint-20261217/rank.svg)](https://make.fun/bounty/u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96)
 [![reward](https://make.fun/badge/u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96/iosai2035/csv-dedupe-sprint-20261217/reward.svg)](https://make.fun/bounty/u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96)
 
-One short Node program (`main.mjs`, standard library only) that reads
+One short Node program (`main.ts`, the node22 entrypoint — Node 22
+runs TypeScript files directly by stripping types, and the file is
+plain JavaScript syntax, standard library only) that reads
 a CSV file from `/input/<id>.in` and writes the deduplicated CSV to
 `/output/<id>.out`: the header printed once unchanged, exact duplicate
 data rows removed keeping the first occurrence in original order, rows
@@ -14,7 +16,7 @@ every output line ending in a newline.
 ## Run
 
 ```sh
-node main.mjs
+node main.ts
 ```
 
 Input and output directories default to `/input` and `/output`, and
@@ -26,7 +28,7 @@ can be overridden with `MAKEFUN_INPUT_DIR` and `MAKEFUN_OUTPUT_DIR`.
 node test_entry.mjs
 ```
 
-Spawns `main.mjs` against temporary directories and asserts exact
+Spawns `main.ts` against temporary directories and asserts exact
 output bytes for duplicate removal, header-only and empty files,
 missing/trailing newlines, blank rows, a data row equal to the
 header, quoted commas, unicode, CRLF input, and a generated

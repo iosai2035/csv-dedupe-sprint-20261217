@@ -1,4 +1,4 @@
-// Tests for main.mjs: spawn it against temp input/output dirs via
+// Tests for main.ts: spawn it against temp input/output dirs via
 // MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR and assert exact output bytes.
 
 import { spawnSync } from 'node:child_process';
@@ -25,7 +25,7 @@ function runCase(name, input, expected) {
     mkdirSync(inputDir, { recursive: true });
     mkdirSync(outputDir, { recursive: true });
     writeFileSync(join(inputDir, 'case.in'), input);
-    const result = spawnSync(process.execPath, [join(here, 'main.mjs')], {
+    const result = spawnSync(process.execPath, [join(here, 'main.ts')], {
       env: {
         ...process.env,
         MAKEFUN_INPUT_DIR: inputDir,
@@ -109,7 +109,7 @@ runCase(
 );
 
 // Larger generated case checked against an independent reference:
-// a plain Set filter written differently from main.mjs on purpose.
+// a plain Set filter written differently from main.ts on purpose.
 {
   let seed = 123456789;
   const rand = () => {
